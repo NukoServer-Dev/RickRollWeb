@@ -1,0 +1,2 @@
+# RickRollWeb
+リックロールにリダイレクトするURLを作れるWebサイト
