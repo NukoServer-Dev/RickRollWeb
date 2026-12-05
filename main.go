@@ -51,7 +51,7 @@ func main() {
 		IdleTimeout:       60 * time.Second,
 	}
 
-	log.Printf("短縮URLサービスを起動します: %s", server.Addr)
+	log.Printf("リックロールのサービスを起動します: %s", server.Addr)
 	log.Fatal(server.ListenAndServe())
 }
 
