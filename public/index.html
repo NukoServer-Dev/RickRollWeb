@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リックロールURLメーカー</title>
+    <link rel="icon" type="image/svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdiMGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1mYWNlLWdyaW5uaW5nIHByZXZpZXctaWNvbiI+PHBhdGggZD0iTTE1IDEwVjkiLz48cGF0aCBkPSJNNy4wODQgMTQuMzAyYTUuMTIgNS4xMiAwIDAgMCA5LjgzMyAwIC4yNC4yNCAwIDAgMC0uMjM1LS4zMDJINy4zMmEuMjQuMjQgMCAwIDAtLjIzNS4zMDIiLz48cGF0aCBkPSJNOSAxMFY5Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48L3N2Zz4=">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-5 bg-gray-800 text-white">
+    <div class="border rounded-sm h-full p-5 mb-5">
+        <h1 class="text-3xl border-b w-fit mb-3">リックロールURLメーカー</h1>
+        <p class="mb-3">リックロールURLメーカーへようこそ。<br/>「作成」を押すことで、<br/>リックロールの短縮URLが作成されます。<br/><span class="text-xs">※作成を行うと、nuk.redの利用規約に同意したものとします。</span></p>
+        <button class="bg-blue-600 p-2 rounded-sm text-white" onclick="createLink()">作成</button>
+
+        <br/>
+        <div id="result" class="mt-3"></div>
+    </div>
+
+    <script>
+        async function createLink() {
+            const res = await fetch("/api/create", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            const json = await res.json();
+
+            const result = document.getElementById("result")
+
+            if (res.ok) {
+                result.replaceChildren();
+
+                const border = document.createElement("div");
+                border.className = "border rounded-sm h-full p-5";
+
+                const success = document.createElement("h3");
+                success.className = "text-2xl border-b w-fit mb-3"
+                success.textContent = "作成しました。"
+
+                const span = document.createElement("span");
+                span.textContent = "長押しでコピーできます↓";
+
+                const br = document.createElement("br");
+
+                const link = document.createElement("a");
+                link.textContent = `https://nuk.red/s/${json.Code}`;
+                link.href = `https://nuk.red/s/${json.Code}`;
+                link.className = "border-b"
+
+                border.appendChild(success);
+                border.appendChild(span);
+                border.appendChild(br);
+                border.appendChild(link);
+                result.appendChild(border);
+            } else {
+                alert(json.error || "リックロールURLを作成できませんでした。");
+            }
+        }
+    </script>
+</body>
+</html>
